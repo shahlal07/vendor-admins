@@ -10,6 +10,13 @@ export type DeliveryInfo = {
   city: string;
   postal_code?: string;
   notes?: string;
+  location?: {
+    latitude: number;
+    longitude: number;
+    accuracy_m: number;
+    consented_at: string;
+    consent_version: string;
+  };
 };
 
 export type OrderItem = {
