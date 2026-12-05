@@ -214,6 +214,22 @@ export function OrderDetailClient({ order }: { order: OrderDetail }) {
               <dt className="text-[var(--text-light)]">City</dt>
               <dd className="text-[var(--text)]">{order.delivery.city}</dd>
             </div>
+            {order.delivery.location && Number.isFinite(order.delivery.location.latitude) && Number.isFinite(order.delivery.location.longitude) && (
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-sunken)] p-3">
+                <dt className="mb-1 font-semibold text-[var(--text)]">Customer GPS location</dt>
+                <dd className="text-xs text-[var(--text-light)]">
+                  Accuracy ±{Math.round(order.delivery.location.accuracy_m)} m
+                </dd>
+                <a
+                  href={`https://www.google.com/maps?q=${order.delivery.location.latitude},${order.delivery.location.longitude}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-xs font-semibold text-[var(--mango-orange)]"
+                >
+                  View verified checkout location ↗
+                </a>
+              </div>
+            )}
             <div>
               <dt className="mb-1 text-[var(--text-light)]">Address</dt>
               <dd className="text-[var(--text)]">{order.delivery.address}</dd>
